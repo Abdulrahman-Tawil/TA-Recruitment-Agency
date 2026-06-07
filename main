@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TA Recruitment Agency Berlin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0a1628;--bg2:#122040;--bg3:#0d1c38;
+  --gold:#c9a84c;--gold-light:#e8c97a;
+  --text:#ffffff;--text2:#cdd6e8;--text-muted:#8a9ab5;
+  --border:#1e3156;--card:#122040;--input-bg:#122040;
+  --nav-bg:#122040;--header-bg:#0a1628;
+}
+/* ── LIGHT MODE ── */
+body.light{
+  --bg:#f5f5f5;--bg2:#ffffff;--bg3:#f0f0f0;
+  --gold:#c9a84c;--gold-light:#b8963e;
+  --text:#111111;--text2:#333333;--text-muted:#666666;
+  --border:#ddd;--card:#ffffff;--input-bg:#f9f9f9;
+  --nav-bg:#ffffff;--header-bg:#ffffff;
+}
+
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;transition:background .3s,color .3s}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--nav-bg);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:8px 1rem;gap:8px;flex-wrap:wrap;transition:background .3s}
+.lang-btns{display:flex;gap:4px}
+.lang-btn{background:transparent;border:1px solid transparent;color:var(--text-muted);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .2s}
+.lang-btn.active,.lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+.mode-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
+.mode-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── NAV ── */
+nav{background:var(--nav-bg);border-bottom:1px solid var(--border);display:flex;justify-content:center;flex-wrap:wrap;transition:background .3s;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text-muted);padding:11px 13px;cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nav-btn:hover{color:var(--text)}.nav-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ── HEADER ── */
+header{background:var(--header-bg);text-align:center;padding:2rem 1rem 1.5rem;border-bottom:1px solid var(--border);transition:background .3s}
+.logo-mark{display:inline-flex;align-items:center;gap:12px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center}
+.logo-ta{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--gold);line-height:1;letter-spacing:2px}
+.logo-divider{width:1px;height:42px;background:var(--border)}
+.logo-text .company{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--text);letter-spacing:1px}
+.logo-text .sub{font-size:10px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.tagline{font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase}
+.gold-line{width:45px;height:2px;background:var(--gold);margin:.9rem auto 0}
+
+/* ── PAGES ── */
+.page{display:none;max-width:680px;margin:0 auto;padding:1.5rem 1rem 5rem}
+.page.active{display:block}
+
+/* ── TYPOGRAPHY ── */
+.section-title{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500;color:var(--text);margin-bottom:.4rem;text-align:center}
+.section-sub{text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:1.5rem;line-height:1.7}
+
+/* ── FORM ── */
+.form-group{margin-bottom:1.2rem}
+label.field-label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea,select{
+  width:100%;background:var(--input-bg);border:1px solid var(--border);color:var(--text);
+  padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;
+  border-radius:6px;outline:none;transition:border-color .2s,background .3s,color .3s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+input::placeholder,textarea::placeholder{color:var(--text-muted)}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+select option{background:var(--bg2)}
+
+/* ── INPUT ROW (responsive) ── */
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:480px){.input-row{grid-template-columns:1fr}}
+
+/* ── GOAL CARDS ── */
+.goal-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:400px){.goal-cards{grid-template-columns:1fr}}
+.goal-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 13px;cursor:pointer;transition:all .2s;position:relative}
+.goal-card:hover{border-color:var(--gold)}.goal-card.selected{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.goal-icon{font-size:18px;margin-bottom:3px}.goal-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.goal-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+.goal-check{position:absolute;top:9px;right:10px;width:16px;height:16px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--bg)}
+.goal-card.selected .goal-check{background:var(--gold);border-color:var(--gold)}
+
+/* ── SUB PANELS ── */
+.sub-panel{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:4px;display:none;transition:background .3s}
+.sub-panel.visible{display:block}
+.sub-panel-title{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:500}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
+.check-item{display:flex;align-items:center;gap:7px;cursor:pointer}
+.check-item input[type=checkbox]{accent-color:var(--gold);width:14px;height:14px;cursor:pointer}
+.check-item span{font-size:13px;color:var(--text2)}
+
+/* ── UPLOAD ── */
+.upload-area{border:1px dashed var(--border);border-radius:6px;padding:1.2rem;text-align:center;cursor:pointer;transition:border-color .2s;background:var(--input-bg);position:relative}
+.upload-area:hover{border-color:var(--gold)}
+.upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-label{font-size:13px;color:var(--text-muted)}.upload-label span{color:var(--gold);font-weight:500}
+.file-name{font-size:12px;color:var(--gold);margin-top:.3rem;display:none}
+
+/* ── CONSENT ── */
+.consent-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;transition:background .3s}
+.consent-box input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;margin-top:2px;flex-shrink:0;cursor:pointer}
+.consent-text{font-size:12px;color:var(--text-muted);line-height:1.7}
+.consent-text a{color:var(--gold);cursor:pointer;text-decoration:none}
+
+/* ── BUTTONS ── */
+.submit-btn{width:100%;background:var(--gold);color:#0a1628;border:none;padding:13px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;margin-top:.7rem;transition:background .2s}
+.submit-btn:hover{background:var(--gold-light)}
+.success-msg{display:none;background:rgba(201,168,76,.1);border:1px solid var(--gold);border-radius:6px;padding:1.3rem;text-align:center;margin-top:1rem}
+.success-msg h3{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold);margin-bottom:.3rem}
+.success-msg p{font-size:13px;color:var(--text-muted)}
+.divider{height:1px;background:var(--border);margin:1.6rem 0}
+
+/* ── CARDS / ABOUT ── */
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.3rem;margin-bottom:.9rem;transition:background .3s}
+.about-card h3{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold);margin-bottom:.5rem}
+.about-card p{font-size:14px;color:var(--text2);line-height:1.8}
+.serve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:.7rem 0}
+@media(max-width:380px){.serve-grid{grid-template-columns:1fr 1fr}}
+.serve-badge{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 7px;text-align:center;transition:background .3s}
+.serve-badge .s-icon{font-size:18px;margin-bottom:3px}.serve-badge .s-label{font-size:11px;color:var(--text2);line-height:1.4}
+.contact-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text2)}
+.contact-row:last-child{border-bottom:none}
+.contact-icon{font-size:17px;width:24px;text-align:center;flex-shrink:0;margin-top:1px}
+.contact-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.4rem}
+@media(max-width:380px){.stats-row{grid-template-columns:1fr 1fr}}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem .8rem;text-align:center;transition:background .3s}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);font-weight:600}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:3px;line-height:1.4}
+
+/* ── TESTIMONIALS ── */
+.testimonial{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.9rem;transition:background .3s}
+.testimonial .stars{color:var(--gold);font-size:13px;margin-bottom:.4rem}
+.testimonial .quote{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:.6rem;font-style:italic}
+.testimonial .author{font-size:12px;color:var(--gold);font-weight:500}
+.testimonial .role{font-size:11px;color:var(--text-muted)}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.3rem}
+@media(max-width:480px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.3rem;position:relative;transition:background .3s}
+.price-card.featured{border-color:var(--gold)}
+.price-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0a1628;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:1px;white-space:nowrap}
+.price-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);margin-bottom:.25rem}
+.price-amount{font-size:26px;font-weight:700;color:var(--text);margin:.3rem 0 .1rem}
+.price-amount span{font-size:13px;font-weight:400;color:var(--text-muted)}
+.price-note{font-size:11px;color:var(--gold);margin-bottom:.7rem;font-style:italic}
+.price-features{list-style:none}
+.price-features li{font-size:12px;color:var(--text2);padding:3px 0;display:flex;gap:5px;align-items:flex-start}
+.price-features li::before{content:"✓";color:var(--gold);font-weight:700;flex-shrink:0}
+.price-contact{background:var(--bg3);border:1px solid var(--gold);border-radius:10px;padding:1.3rem;text-align:center;margin-bottom:1.3rem;transition:background .3s}
+.price-contact h3{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold);margin-bottom:.3rem}
+.price-contact p{font-size:13px;color:var(--text-muted);line-height:1.7}
+.btn-row{display:flex;gap:8px;justify-content:center;margin-top:.9rem;flex-wrap:wrap}
+
+/* ── FAQ ── */
+.faq-item{border-bottom:1px solid var(--border);padding:.75rem 0}
+.faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--text);gap:10px;-webkit-tap-highlight-color:transparent}
+.faq-icon{color:var(--gold);font-size:18px;flex-shrink:0;transition:transform .2s;line-height:1}
+.faq-a{display:none;font-size:13px;color:var(--text-muted);line-height:1.75;padding-top:.6rem}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* ── COMPANY ── */
+.company-hero{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;text-align:center;transition:background .3s}
+.company-hero h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:.4rem}
+.company-hero p{font-size:13px;color:var(--text-muted);line-height:1.7}
+
+/* ── LEGAL ── */
+.legal-section{margin-bottom:1.6rem}
+.legal-section h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-bottom:.5rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.legal-section p,.legal-section li{font-size:13px;color:var(--text-muted);line-height:1.9;margin-bottom:.4rem}
+.legal-section ul{padding-left:1.1rem}.legal-section li{list-style:disc}
+
+/* ── COOKIE BANNER ── */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:.9rem 1rem;z-index:200;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;transition:background .3s}
+.cookie-text{font-size:12px;color:var(--text-muted);flex:1;min-width:200px;line-height:1.6}
+.cookie-text a{color:var(--gold);cursor:pointer;text-decoration:none}
+.cookie-btn{background:var(--gold);color:#0a1628;border:none;padding:7px 16px;border-radius:5px;cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.cookie-btn.outline{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+
+/* ── FLOATING BUTTONS ── */
+.float-btns{position:fixed;bottom:80px;right:14px;display:flex;flex-direction:column;gap:10px;z-index:150}
+.float-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.float-btn:hover,.float-btn:active{transform:scale(1.12)}
+.float-wa{background:#25d366}.float-call{background:var(--gold)}
+
+footer{text-align:center;padding:1rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:11px;letter-spacing:.5px;background:var(--nav-bg);transition:background .3s}
+footer a{color:var(--gold);cursor:pointer;text-decoration:none}
+footer span{color:var(--gold)}
+
+/* ── RTL ── */
+[dir=rtl]{direction:rtl;text-align:right}
+[dir=rtl] .top-bar{flex-direction:row-reverse}
+[dir=rtl] .goal-check{right:auto;left:10px}
+[dir=rtl] .contact-row{flex-direction:row-reverse}
+[dir=rtl] .faq-q{flex-direction:row-reverse}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookie-banner">
+  <div class="cookie-text" id="cookie-txt">🍪 Keine Tracking-Cookies. Nur Ihre Formulardaten werden gespeichert. <a onclick="showPage('datenschutz')">Datenschutz</a></div>
+  <button class="cookie-btn outline" onclick="closeCookie()">Ablehnen</button>
+  <button class="cookie-btn" onclick="closeCookie()">OK ✓</button>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <button class="float-btn float-wa" onclick="window.open('https://wa.me/4915217197687','_blank')" title="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+  <button class="float-btn float-call" onclick="window.location='tel:+4915217197687'" title="Anrufen">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#0a1628"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </button>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ar')">AR</button>
+  </div>
+  <button class="mode-btn" id="mode-btn" onclick="toggleMode()">☀️ <span id="mode-label">Light Mode</span></button>
+</div>
+
+<header>
+  <div class="logo-mark">
+    <div class="logo-ta">TA</div>
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      <div class="company">Recruitment Agency</div>
+      <div class="sub">Berlin · Deutschland</div>
+    </div>
+  </div>
+  <p class="tagline" id="tagline">Ihre Karriere. Unsere Mission.</p>
+  <div class="gold-line"></div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showPage('candidates')" id="nav-candidates">Bewerber</button>
+  <button class="nav-btn" onclick="showPage('companies')" id="nav-companies">Unternehmen</button>
+  <button class="nav-btn" onclick="showPage('pricing')" id="nav-pricing">Preise</button>
+  <button class="nav-btn" onclick="showPage('about')" id="nav-about">Über uns</button>
+  <button class="nav-btn" onclick="showPage('datenschutz')" id="nav-datenschutz">Datenschutz</button>
+  <button class="nav-btn" onclick="showPage('impressum')" id="nav-impressum">Impressum</button>
+</nav>
+
+<!-- ===== CANDIDATES ===== -->
+<div class="page active" id="page-candidates">
+  <div class="stats-row" style="margin-top:1.2rem">
+    <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label" id="stat1">Erfolgreiche Vermittlungen</div></div>
+    <div class="stat-box"><div class="stat-num">3</div><div class="stat-label" id="stat2">Sprachen DE · EN · AR</div></div>
+    <div class="stat-box"><div class="stat-num">48h</div><div class="stat-label" id="stat3">Ø Reaktionszeit</div></div>
+  </div>
+
+  <div class="testimonial"><div class="stars">★★★★★</div><div class="quote" id="t1q">"Innerhalb von 3 Tagen hatte ich meinen ersten Job in Berlin. Das Team war unglaublich hilfsbereit und hat alles auf Arabisch erklärt."</div><div class="author" id="t1a">Mohammed A.</div><div class="role" id="t1r">Lagerarbeiter · Berlin Mitte</div></div>
+  <div class="testimonial"><div class="stars">★★★★★</div><div class="quote" id="t2q">"Als Studentin hat mir TA den perfekten Werkstudentenjob vermittelt — flexibel und gut bezahlt. Absolut empfehlenswert!"</div><div class="author" id="t2a">Lena K.</div><div class="role" id="t2r">Werkstudentin · Gastronomie</div></div>
+  <div class="testimonial"><div class="stars">★★★★★</div><div class="quote" id="t3q">"Professional, fast and reliable. They found me a full-time position within a week. Highly recommend TA Recruitment."</div><div class="author" id="t3a">Youssef M.</div><div class="role" id="t3r">Fachkraft · Logistik</div></div>
+
+  <h2 class="section-title" id="form-title" style="margin-top:.5rem">Jetzt bewerben</h2>
+  <p class="section-sub" id="form-sub">Füllen Sie das Formular aus und laden Sie Ihren Lebenslauf hoch.</p>
+
+  <form id="cand-form" onsubmit="submitForm('cand',event)">
+    <div class="input-row">
+      <div class="form-group"><label class="field-label" id="lbl-name">Vollständiger Name</label><input type="text" id="name" placeholder="Max Mustermann" required></div>
+      <div class="form-group"><label class="field-label" id="lbl-phone">Telefon</label><input type="tel" id="phone" placeholder="+49 152..." required></div>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-email">E-Mail</label><input type="email" id="email" placeholder="ihre@email.de" required></div>
+    <div class="form-group"><label class="field-label" id="lbl-lang">Bevorzugte Sprache</label>
+      <select id="pref-lang"><option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option></select>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-sector">Branche</label>
+      <select id="sector" required>
+        <option value="" disabled selected id="sector-ph">Bitte wählen...</option>
+        <option>IT & Technologie</option><option>Finanzen & Buchhaltung</option>
+        <option>Gesundheitswesen</option><option>Logistik & Transport</option>
+        <option>Gastronomie & Hotel</option><option>Bau & Handwerk</option>
+        <option>Verwaltung & Büro</option><option>Sonstiges</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="field-label" id="lbl-who">Ich bin...</label>
+      <div class="goal-cards" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="goal-card" id="card-worker" onclick="selectWho('worker')"><div class="goal-check" id="chk-worker"></div><div class="goal-icon">👷</div><div class="goal-title" id="who-wt">Arbeitnehmer</div><div class="goal-desc" id="who-wd">Fachkraft oder Hilfskraft</div></div>
+        <div class="goal-card" id="card-student" onclick="selectWho('student')"><div class="goal-check" id="chk-student"></div><div class="goal-icon">🎓</div><div class="goal-title" id="who-st">Student</div><div class="goal-desc" id="who-sd">Job oder Praktikum</div></div>
+        <div class="goal-card" id="card-any" onclick="selectWho('any')"><div class="goal-check" id="chk-any"></div><div class="goal-icon">🙋</div><div class="goal-title" id="who-at">Quereinsteiger</div><div class="goal-desc" id="who-ad">Kein bestimmter Bereich</div></div>
+      </div>
+      <div class="sub-panel" id="panel-student">
+        <div class="sub-panel-title" id="sp-s-lbl">Art des Studentenjobs</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox"><span id="opt-werk">Werkstudent</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-prak">Praktikum</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-minijs">Minijob (€ 556)</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-wend">Wochenende</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="field-label" id="lbl-goal">Was ist Ihr Ziel?</label>
+      <div class="goal-cards">
+        <div class="goal-card" id="card-money" onclick="selectGoal('money')"><div class="goal-check" id="chk-money"></div><div class="goal-icon">💰</div><div class="goal-title" id="gm-t">Schnell Geld</div><div class="goal-desc" id="gm-d">Kurzfristige Jobs</div></div>
+        <div class="goal-card" id="card-contract" onclick="selectGoal('contract')"><div class="goal-check" id="chk-contract"></div><div class="goal-icon">📋</div><div class="goal-title" id="gc-t">Fester Vertrag</div><div class="goal-desc" id="gc-d">Langfristige Stelle</div></div>
+        <div class="goal-card" id="card-freelance" onclick="selectGoal('freelance')"><div class="goal-check" id="chk-freelance"></div><div class="goal-icon">🔧</div><div class="goal-title" id="gf-t">Auftragsarbeit</div><div class="goal-desc" id="gf-d">Ohne festen Vertrag</div></div>
+        <div class="goal-card" id="card-open" onclick="selectGoal('open')"><div class="goal-check" id="chk-open"></div><div class="goal-icon">🔍</div><div class="goal-title" id="go-t">Offen für alles</div><div class="goal-desc" id="go-d">Was passt</div></div>
+      </div>
+      <div class="sub-panel" id="panel-contract">
+        <div class="sub-panel-title" id="pc-lbl">Art des Vertrags</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox"><span id="opt-voll">Vollzeit</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-teil">Teilzeit</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-mini">Minijob (€ 556)</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-midi">Midijob</span></label>
+        </div>
+      </div>
+      <div class="sub-panel" id="panel-freelance">
+        <div class="sub-panel-title" id="pf-lbl">Art der Zusammenarbeit</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox"><span id="opt-zeit">Zeitarbeit</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-proj">Projektbasis</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-self">Selbstständig</span></label>
+          <label class="check-item"><input type="checkbox"><span id="opt-aus">Aushilfe</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-desc">Ihre Wünsche</label><textarea id="description" placeholder="Berufserfahrung, gewünschte Position, Arbeitszeiten..."></textarea></div>
+    <div class="form-group">
+      <label class="field-label" id="lbl-cv">Lebenslauf hochladen</label>
+      <div class="upload-area">
+        <input type="file" id="cv-file" accept=".pdf,.doc,.docx" onchange="handleFile(this,'fname')">
+        <div style="font-size:20px;margin-bottom:4px">📄</div>
+        <div class="upload-label"><span id="upload-click">Datei auswählen</span><span id="upload-or"> oder hierher ziehen</span></div>
+        <div class="file-name" id="fname"></div>
+      </div>
+    </div>
+    <div class="form-group"><div class="consent-box"><input type="checkbox" id="consent-cand" required><div class="consent-text" id="consent-cand-txt">Ich habe die <a onclick="showPage('datenschutz')">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Vermittlung zu.</div></div></div>
+    <button type="submit" class="submit-btn" id="submit-btn">BEWERBUNG ABSENDEN</button>
+  </form>
+  <div class="success-msg" id="cand-success"><h3 id="s-title">✓ Bewerbung erhalten!</h3><p id="s-text">Vielen Dank! Wir melden uns in Kürze — auch per WhatsApp.</p></div>
+
+  <div class="divider"></div>
+  <h2 class="section-title" id="faq-title" style="margin-bottom:1rem">Häufige Fragen</h2>
+  <div id="faq-list">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="fq1">Was kostet die Vermittlung für Bewerber?</span><span class="faq-icon">+</span></div><div class="faq-a" id="fa1">Für Bewerber ist unsere Vermittlung komplett kostenlos. Die Gebühr zahlt der Arbeitgeber.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="fq2">Wie lange dauert die Vermittlung?</span><span class="faq-icon">+</span></div><div class="faq-a" id="fa2">Wir melden uns innerhalb von 24–48 Stunden. Eine Stelle zu finden dauert meist 3 Tage bis 2 Wochen.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="fq3">Welche Unterlagen brauche ich?</span><span class="faq-icon">+</span></div><div class="faq-a" id="fa3">Ein aktueller Lebenslauf reicht. Zeugnisse sind hilfreich aber kein Muss.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="fq4">Vermitteln Sie auch ohne Deutschkenntnisse?</span><span class="faq-icon">+</span></div><div class="faq-a" id="fa4">Ja! Wir sprechen Deutsch, Englisch und Arabisch. Viele Stellen erfordern keine Deutschkenntnisse.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="fq5">Kann ich auch als Student oder für Minijob anfragen?</span><span class="faq-icon">+</span></div><div class="faq-a" id="fa5">Absolut! Wir helfen auch bei Teilzeit, Minijobs und Studentenjobs. Schreiben Sie uns einfach direkt auf WhatsApp.</div></div>
+  </div>
+</div>
+
+<!-- ===== COMPANIES ===== -->
+<div class="page" id="page-companies">
+  <div class="company-hero"><h2 id="co-hero-t">Mitarbeiter finden leicht gemacht</h2><p id="co-hero-s">Teilen Sie uns Ihren Bedarf mit — wir finden passende Kandidaten für Ihr Unternehmen in Berlin.</p></div>
+  <form id="co-form" onsubmit="submitForm('co',event)">
+    <div class="input-row">
+      <div class="form-group"><label class="field-label" id="lbl-co-name">Firmenname</label><input type="text" id="co-name" placeholder="Muster GmbH" required></div>
+      <div class="form-group"><label class="field-label" id="lbl-co-contact">Ansprechpartner</label><input type="text" id="co-contact" placeholder="Max Mustermann" required></div>
+    </div>
+    <div class="input-row">
+      <div class="form-group"><label class="field-label" id="lbl-co-email">E-Mail</label><input type="email" id="co-email" placeholder="kontakt@firma.de" required></div>
+      <div class="form-group"><label class="field-label" id="lbl-co-phone">Telefon</label><input type="tel" id="co-phone" placeholder="+49 30 ..."></div>
+    </div>
+    <div class="input-row">
+      <div class="form-group"><label class="field-label" id="lbl-co-sector">Branche</label>
+        <select id="co-sector" required><option value="" disabled selected id="co-sector-ph">Bitte wählen...</option>
+          <option>IT & Technologie</option><option>Finanzen & Buchhaltung</option>
+          <option>Gesundheitswesen / Pflege</option><option>Logistik & Transport</option>
+          <option>Gastronomie & Hotel</option><option>Bau & Handwerk</option>
+          <option>Verwaltung & Büro</option><option>Sonstiges</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="field-label" id="lbl-co-count">Anzahl Mitarbeiter</label><input type="number" id="co-count" min="1" placeholder="z.B. 3" required></div>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-co-urgency">Wie dringend?</label>
+      <select id="co-urgency">
+        <option>Sofort</option><option>Innerhalb 2 Wochen</option>
+        <option>Innerhalb 1 Monat</option><option>Flexibel</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-co-type">Art der Anstellung</label>
+      <div class="check-grid" style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <label class="check-item"><input type="checkbox"><span id="co-voll">Vollzeit</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-teil">Teilzeit</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-mini">Minijob</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-zeit">Zeitarbeit</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-proj">Projektbasis</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-stud">Studentenjobs</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-prak">Praktikum</span></label>
+        <label class="check-item"><input type="checkbox"><span id="co-aus">Aushilfe</span></label>
+      </div>
+    </div>
+    <div class="form-group"><label class="field-label" id="lbl-co-skills">Qualifikationen / Anforderungen</label><textarea id="co-skills" placeholder="Stelle, Erfahrung, Sprachen, Schichtarbeit..."></textarea></div>
+    <div class="form-group"><label class="field-label" id="lbl-co-start">Gewünschter Starttermin</label><input type="text" id="co-start" placeholder="z.B. sofort, ab 01.08.2025"></div>
+    <div class="form-group"><div class="consent-box"><input type="checkbox" id="consent-co" required><div class="consent-text" id="consent-co-txt">Ich habe die <a onclick="showPage('datenschutz')">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Unternehmensdaten zu.</div></div></div>
+    <button type="submit" class="submit-btn" id="co-submit-btn">ANFRAGE ABSENDEN</button>
+  </form>
+  <div class="success-msg" id="co-success"><h3 id="co-s-t">✓ Anfrage erhalten!</h3><p id="co-s-p">Vielen Dank! Wir melden uns innerhalb von 24 Stunden.</p></div>
+</div>
+
+<!-- ===== PRICING ===== -->
+<div class="page" id="page-pricing">
+  <h2 class="section-title" id="price-title">Preisübersicht</h2>
+  <p class="section-sub" id="price-sub">Transparent & fair für alle</p>
+
+  <div style="background:rgba(201,168,76,.1);border:1px solid var(--gold);border-radius:10px;padding:1.1rem;text-align:center;margin-bottom:1.3rem">
+    <div style="font-size:20px;margin-bottom:.3rem">🎉</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold)" id="price-free-t">Für Bewerber: 100% kostenlos</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-top:.2rem" id="price-free-s">For candidates: completely free of charge</div>
+  </div>
+
+  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;font-weight:500" id="price-co-lbl">Für Unternehmen & Auftraggeber</div>
+
+  <div class="price-grid">
+    <div class="price-card featured">
+      <div class="price-badge" id="price-badge1">STANDARD</div>
+      <div class="price-title" id="pc1-title">Einfache Jobs</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:.4rem" id="pc1-cat">Hilfskräfte · Lager · Gastronomie · Bau · Büro</div>
+      <div class="price-amount">490 € <span>VB</span></div>
+      <div class="price-note" id="pc1-note">Verhandelbar je nach Aufwand</div>
+      <ul class="price-features">
+        <li id="pf1">Pro vermittelter Person</li>
+        <li id="pf2">Keine Vorauszahlung</li>
+        <li id="pf3">Zahlung nach Erfolg</li>
+        <li id="pf4">Schnelle Bearbeitung</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-title" id="pc2-title">Qualifizierte Jobs</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:.4rem" id="pc2-cat">Pflege · Ärzte · IT · Ingenieure</div>
+      <div class="price-amount" id="pc2-price">Auf Anfrage</div>
+      <div class="price-note" id="pc2-note">Individuelles Angebot</div>
+      <ul class="price-features">
+        <li id="pf5">Spezialisierte Suche</li>
+        <li id="pf6">Qualifikationsprüfung</li>
+        <li id="pf7">Persönliche Beratung</li>
+        <li id="pf8">Pflege & Fachberufe</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Minijob/Teilzeit note -->
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:1.2rem;display:flex;gap:.8rem;align-items:flex-start">
+    <div style="font-size:22px;flex-shrink:0">💬</div>
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:.3rem" id="mini-note-title">Teilzeit & Minijobs</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.7" id="mini-note-text">Wir helfen auch bei Teilzeit und Minijobs — einfach direkt per WhatsApp melden, wir erstellen ein individuelles Angebot.</div>
+    </div>
+  </div>
+
+  <div class="price-contact">
+    <h3 id="price-cta-t">Angebot anfordern</h3>
+    <p id="price-cta-p">Rufen Sie uns an oder schreiben Sie uns auf WhatsApp — wir melden uns innerhalb von 24 Stunden.</p>
+    <div class="btn-row">
+      <button class="submit-btn" style="width:auto;padding:10px 20px" onclick="window.location='tel:+4915217197687'">📞 +49 152 17197687</button>
+      <button class="submit-btn" style="width:auto;padding:10px 20px;background:#25d366" onclick="window.open('https://wa.me/4915217197687','_blank')">💬 WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="pfq1">Wann wird die Gebühr fällig?</span><span class="faq-icon">+</span></div><div class="faq-a" id="pfa1">Erst wenn die Vermittlung erfolgreich war und der Kandidat die Stelle angetreten hat.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span id="pfq2">Was ist inbegriffen?</span><span class="faq-icon">+</span></div><div class="faq-a" id="pfa2">Kandidatensuche, Vorauswahl, Profilvorstellung, Koordination der Vorstellungsgespräche und Nachbetreuung.</div></div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <h2 class="section-title" id="about-title">Über uns</h2>
+  <p class="section-sub" id="about-sub">Wer wir sind und was uns antreibt</p>
+  <div class="about-card"><h3 id="about-h1">Unsere Mission</h3><p id="about-p1">TA Recruitment Agency verbindet qualifizierte Fachkräfte mit den richtigen Arbeitgebern in Berlin. Wir glauben, dass jeder Mensch einen fairen Zugang zum Arbeitsmarkt verdient — egal ob Fachkraft, Quereinsteiger oder Student.</p></div>
+  <div class="about-card">
+    <h3 id="about-h-serve">Für jeden den richtigen Job</h3>
+    <p id="about-p-serve" style="margin-bottom:.7rem">Von der erfahrenen Fachkraft bis zum Studenten — wir helfen allen.</p>
+    <div class="serve-grid">
+      <div class="serve-badge"><div class="s-icon">👷</div><div class="s-label" id="sv-w">Fachkräfte</div></div>
+      <div class="serve-badge"><div class="s-icon">🎓</div><div class="s-label" id="sv-s">Studenten</div></div>
+      <div class="serve-badge"><div class="s-icon">🙋</div><div class="s-label" id="sv-c">Quereinsteiger</div></div>
+      <div class="serve-badge"><div class="s-icon">🏗️</div><div class="s-label" id="sv-h">Handwerk</div></div>
+      <div class="serve-badge"><div class="s-icon">🍽️</div><div class="s-label" id="sv-g">Gastronomie</div></div>
+      <div class="serve-badge"><div class="s-icon">🚚</div><div class="s-label" id="sv-l">Logistik</div></div>
+    </div>
+  </div>
+  <div class="about-card"><h3 id="about-h2">Unsere Stärken</h3><p id="about-p2">Spezialisiert auf Fach- und Hilfskräfte in vielen Branchen. Dank unseres Netzwerks in Berlin vermitteln wir schnell, diskret und professionell.</p></div>
+  <div class="about-card"><h3 id="about-h3">Mehrsprachig & persönlich</h3><p id="about-p3">Unser Team spricht Deutsch, Englisch und Arabisch. Wir begleiten Sie persönlich durch den gesamten Prozess.</p></div>
+  <div class="divider"></div>
+  <h2 class="section-title" id="kontakt-title">Kontakt</h2>
+  <p class="section-sub" id="kontakt-sub">Wir freuen uns auf Ihre Nachricht</p>
+  <div class="about-card">
+    <div class="contact-row"><div class="contact-icon">📍</div><div><div class="contact-label">Adresse</div><div>Vulkanstr. 22, 10367 Berlin</div></div></div>
+    <div class="contact-row"><div class="contact-icon">📞</div><div><div class="contact-label">Telefon</div><div><a href="tel:+4915217197687" style="color:var(--text2);text-decoration:none">+49 152 17197687</a></div></div></div>
+    <div class="contact-row"><div class="contact-icon">💬</div><div><div class="contact-label">WhatsApp</div><div><a href="https://wa.me/4915217197687" target="_blank" style="color:var(--gold);text-decoration:none">+49 152 17197687 → Chat starten</a></div></div></div>
+    <div class="contact-row"><div class="contact-icon">✉️</div><div><div class="contact-label">E-Mail</div><div>[E-Mail wird ergänzt]</div></div></div>
+    <div class="contact-row"><div class="contact-icon">🕐</div><div><div class="contact-label">Öffnungszeiten</div><div>Mo – Fr: 09:00 – 18:00 Uhr</div></div></div>
+    <div class="contact-row"><div class="contact-icon">👤</div><div><div class="contact-label">Inhaber</div><div>Ghiath Ahmad</div></div></div>
+  </div>
+</div>
+
+<!-- ===== DATENSCHUTZ ===== -->
+<div class="page" id="page-datenschutz">
+  <h2 class="section-title">Datenschutzerklärung</h2>
+  <p class="section-sub">Gemäß DSGVO (EU) 2016/679</p>
+  <div class="legal-section"><h3>1. Verantwortlicher</h3><p>TA Recruitment Agency<br>Vulkanstr. 22, 10367 Berlin<br>Inhaber: Ghiath Ahmad<br>Tel: +49 152 17197687</p></div>
+  <div class="legal-section"><h3>2. Welche Daten wir erheben</h3><ul><li>Name und Kontaktdaten</li><li>Berufliche Informationen & Lebenslauf</li><li>Arbeitspräferenzen</li></ul></div>
+  <div class="legal-section"><h3>3. Zweck</h3><p>Ausschließlich zur Personalvermittlung. Weitergabe nur mit Ihrer Zustimmung.</p></div>
+  <div class="legal-section"><h3>4. Rechtsgrundlage</h3><p>Art. 6 Abs. 1 lit. a & b DSGVO.</p></div>
+  <div class="legal-section"><h3>5. Speicherdauer</h3><p>Max. 2 Jahre. Löschung jederzeit auf Anfrage möglich.</p></div>
+  <div class="legal-section"><h3>6. Ihre Rechte</h3><ul><li>Auskunft (Art. 15)</li><li>Berichtigung (Art. 16)</li><li>Löschung (Art. 17)</li><li>Einschränkung (Art. 18)</li><li>Widerspruch (Art. 21)</li><li>Beschwerde bei der Berliner Datenschutzbeauftragten</li></ul></div>
+  <div class="legal-section"><h3>7. Cookies</h3><p>Keine Tracking-Cookies. Keine Drittanbieter-Tools.</p></div>
+</div>
+
+<!-- ===== IMPRESSUM ===== -->
+<div class="page" id="page-impressum">
+  <h2 class="section-title">Impressum</h2>
+  <p class="section-sub">Angaben gemäß § 5 TMG</p>
+  <div class="about-card">
+    <div class="legal-section" style="margin-bottom:1rem"><h3>Unternehmen</h3><p>TA Recruitment Agency<br>Vulkanstr. 22<br>10367 Berlin, Deutschland</p></div>
+    <div class="legal-section" style="margin-bottom:1rem"><h3>Inhaber</h3><p>Ghiath Ahmad</p></div>
+    <div class="legal-section" style="margin-bottom:1rem"><h3>Kontakt</h3><p>Tel: +49 152 17197687<br>WhatsApp: +49 152 17197687<br>E-Mail: [wird ergänzt]</p></div>
+    <div class="legal-section" style="margin-bottom:0"><h3>Haftungsausschluss</h3><p>Für externe Links übernehmen wir keine Haftung.</p></div>
+  </div>
+</div>
+
+<footer>© 2025 <span>TA Recruitment Agency</span> · Ghiath Ahmad · Vulkanstr. 22, 10367 Berlin · <a onclick="showPage('datenschutz')">Datenschutz</a> · <a onclick="showPage('impressum')">Impressum</a></footer>
+
+<script>
+// ── PAGE NAV ──
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const nb=document.getElementById('nav-'+p);if(nb)nb.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── DARK / LIGHT TOGGLE ──
+let isLight=false;
+function toggleMode(){
+  isLight=!isLight;
+  document.body.classList.toggle('light',isLight);
+  const btn=document.getElementById('mode-btn');
+  const lbl=document.getElementById('mode-label');
+  btn.innerHTML=isLight?'🌙 <span id="mode-label">Dark Mode</span>':'☀️ <span id="mode-label">Light Mode</span>';
+}
+
+// ── SELECTION ──
+function selectWho(g){
+  ['worker','student','any'].forEach(id=>{
+    document.getElementById('card-'+id).classList.toggle('selected',id===g);
+    document.getElementById('chk-'+id).textContent=id===g?'✓':'';
+  });
+  document.getElementById('panel-student').classList.toggle('visible',g==='student');
+}
+function selectGoal(g){
+  ['money','contract','freelance','open'].forEach(id=>{
+    document.getElementById('card-'+id).classList.toggle('selected',id===g);
+    document.getElementById('chk-'+id).textContent=id===g?'✓':'';
+  });
+  document.getElementById('panel-contract').classList.toggle('visible',g==='contract');
+  document.getElementById('panel-freelance').classList.toggle('visible',g==='freelance');
+}
+
+function handleFile(input,tid){
+  const fn=document.getElementById(tid);
+  if(input.files.length>0){fn.textContent='📎 '+input.files[0].name;fn.style.display='block'}
+}
+function submitForm(type,e){
+  e.preventDefault();
+  document.getElementById(type==='cand'?'cand-form':'co-form').style.display='none';
+  document.getElementById(type==='cand'?'cand-success':'co-success').style.display='block';
+}
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+function closeCookie(){document.getElementById('cookie-banner').style.display='none'}
+</script>
+</body>
+</html>
